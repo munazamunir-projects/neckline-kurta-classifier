@@ -1,0 +1,14 @@
+{
+  "det_imgsz": 640,
+  "cls_imgsz": 224,
+  "class_names": [
+    "Boat Neck",
+    "Keyhole Neck",
+    "Mandarin Collar",
+    "Round Neck",
+    "Shirt Collar",
+    "Square Neck",
+    "Tie-Up Neck",
+    "V-Neck"
+  ]
+}
