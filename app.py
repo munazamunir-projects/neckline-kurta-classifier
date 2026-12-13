@@ -6,6 +6,32 @@ from model import NecklineModel, DISPLAY
 
 st.set_page_config(page_title="Kurta neckline classifier", page_icon="👗")
 
+st.markdown("""
+<style>
+.banner {
+    background: linear-gradient(135deg, #8C1C4A 0%, #B5446E 100%);
+    border-radius: 16px; padding: 26px 28px; margin-bottom: 18px; color: #FFFFFF;
+}
+.banner h1 {
+    font-family: Georgia, 'Times New Roman', serif; font-size: 1.9rem;
+    line-height: 1.25; margin: 0 0 6px 0; padding: 0; color: #FFFFFF;
+}
+.banner .sub { font-size: 1rem; opacity: 0.92; margin-bottom: 14px; }
+.banner .people { font-size: 0.95rem; line-height: 1.7; }
+.banner .meta { font-size: 0.85rem; opacity: 0.85; margin-top: 10px; }
+.footer { text-align: center; color: #8A6F7B; font-size: 0.85rem; margin-top: 30px; }
+[data-testid="stImage"] img { border-radius: 12px; }
+</style>
+<div class="banner">
+  <h1>Neckline Classification of Women's Kurtas</h1>
+  <div class="sub">Using Deep Learning: a detector finds the neckline, a CNN names its type</div>
+  <div class="people">
+    <b>Munaza Munir</b> (70146760) &nbsp;&bull;&nbsp; <b>Aima Asim</b> (70144708)
+  </div>
+  <div class="meta">BSCS-7M &nbsp;|&nbsp; Machine Learning &nbsp;|&nbsp; Submitted to Dr. Mubashar Siddique</div>
+</div>
+""", unsafe_allow_html=True)
+
 
 @st.cache_resource
 def load_model():
@@ -52,9 +78,10 @@ def show_prediction(img):
     return name
 
 
-st.title("Neckline classification of women's kurtas")
-st.write("A detector finds the neckline, then a CNN predicts its type "
-         "(8 types, 73.0% accuracy on 652 test products).")
+c1, c2, c3 = st.columns(3)
+c1.metric("Best model", "CNN")
+c2.metric("Test accuracy", "73.0%")
+c3.metric("Test products", "652")
 
 tab1, tab2, tab3 = st.tabs(["Upload a photo", "Check on test products", "Model comparison"])
 
@@ -86,4 +113,6 @@ with tab3:
     st.write("The CNN is the best model by a large margin. Attributes such as colour, "
              "fabric and sleeve say very little about the neckline, but the picture does.")
 
-st.caption("Images from the Kouture dataset (Kaggle, MIT license).")
+st.markdown('<div class="footer">Made by Munaza Munir &amp; Aima Asim &nbsp;|&nbsp; '
+            'Images from the Kouture dataset (Kaggle, MIT license)</div>',
+            unsafe_allow_html=True)
