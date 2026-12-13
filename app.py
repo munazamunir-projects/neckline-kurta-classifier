@@ -28,7 +28,7 @@ st.markdown("""
   <div class="people">
     <b>Munaza Munir</b> (70146760) &nbsp;&bull;&nbsp; <b>Aima Asim</b> (70144708)
   </div>
-  <div class="meta">BSCS-7M &nbsp;|&nbsp; Machine Learning &nbsp;|&nbsp; Submitted to Dr. Mubashar Siddique</div>
+  <div class="meta">BSCS-7A &nbsp;|&nbsp; Machine Learning &nbsp;|&nbsp; Submitted to Dr. Mubashar Siddique</div>
 </div>
 """, unsafe_allow_html=True)
 
