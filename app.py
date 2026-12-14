@@ -105,19 +105,16 @@ with tab2:
             st.error(f"Wrong prediction (predicted {pred})")
 
 with tab3:
-
-        if os.path.exists("comparison_chart.png"):
-        st.image("comparison_chart.png")
-        st.subheader("Where does the CNN make mistakes?")
-    if os.path.exists("confusion_matrix.png"):
-        st.image("confusion_matrix.png", caption="CNN confusion matrix on the 652 test products")
-    st.write("Mandarin/Band Collar, V-Neck and Round Neck are recognised best. "
-             "Keyhole Neck is the weakest, and Boat Neck and Round Neck are often confused.")
     st.write("All models were tested on the same 652 products.")
     st.dataframe(RESULTS)
     st.bar_chart(RESULTS["Test accuracy (%)"])
     if os.path.exists("comparison_chart.png"):
         st.image("comparison_chart.png")
+    st.subheader("Where does the CNN make mistakes?")
+    if os.path.exists("confusion_matrix.png"):
+        st.image("confusion_matrix.png", caption="CNN confusion matrix on the 652 test products")
+    st.write("Mandarin/Band Collar, V-Neck and Round Neck are recognised best. "
+             "Keyhole Neck is the weakest, and Boat Neck and Round Neck are often confused.")
     st.write("The CNN is the best model by a large margin. Attributes such as colour, "
              "fabric and sleeve say very little about the neckline, but the picture does.")
 
